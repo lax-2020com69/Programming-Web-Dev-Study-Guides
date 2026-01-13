@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>React Study Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background: #61dafb; /* React blue */
+      color: #20232a;
+      padding: 25px;
+      text-align: center;
+    }
+
+    nav {
+      background: #20232a;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background: #61dafb;
+      color: #20232a;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      color: #20232a;
+      border-bottom: 2px solid #61dafb;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .accordion {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .accordion-header {
+      padding: 15px;
+      cursor: pointer;
+      background: #eee;
+      font-weight: bold;
+    }
+
+    .accordion-header:hover {
+      background: #ddd;
+    }
+
+    .accordion-body {
+      padding: 15px;
+      display: none;
+    }
+
+    code {
+      display: block;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    footer {
+      background: #20232a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>React Study Guide</h1>
+  <p>Learn React from Basics to Advanced</p>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#basics">Basics</a>
+  <a href="#hooks">Hooks</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2>Introduction</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">What is React?</div>
+    <div class="accordion-body">
+      <p>
+        React is a <strong>JavaScript library</strong> for building fast and
+        interactive user interfaces using components.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Why React?</div>
+    <div class="accordion-body">
+      <ul>
+        <li>Component-based</li>
+        <li>Virtual DOM</li>
+        <li>Reusable code</li>
+        <li>Fast performance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BASICS -->
+<section id="basics">
+  <h2>React Basics</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">JSX</div>
+    <div class="accordion-body">
+      <code>
+const element = <h1>Hello React</h1>;
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Components</div>
+    <div class="accordion-body">
+      <code>
+function Welcome() {
+  return <h2>Welcome to React</h2>;
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Props</div>
+    <div class="accordion-body">
+      <code>
+function Greeting(props) {
+  return <h3>Hello {props.name}</h3>;
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">State</div>
+    <div class="accordion-body">
+      <code>
+const [count, setCount] = React.useState(0);
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- HOOKS -->
+<section id="hooks">
+  <h2>React Hooks</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">useState</div>
+    <div class="accordion-body">
+      <code>
+const [name, setName] = useState("");
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">useEffect</div>
+    <div class="accordion-body">
+      <code>
+useEffect(() => {
+  console.log("Component mounted");
+}, []);
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">useContext</div>
+    <div class="accordion-body">
+      <code>
+const value = useContext(MyContext);
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANCED -->
+<section id="advanced">
+  <h2>Advanced React</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">Conditional Rendering</div>
+    <div class="accordion-body">
+      <code>
+{isLoggedIn ? <Dashboard /> : <Login />}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Lists & Keys</div>
+    <div class="accordion-body">
+      <code>
+items.map(item => <li key={item.id}>{item.name}</li>)
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">API Call (Fetch)</div>
+    <div class="accordion-body">
+      <code>
+useEffect(() => {
+  fetch("/api/users")
+    .then(res => res.json())
+    .then(data => setUsers(data));
+}, []);
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">React Project Structure</div>
+    <div class="accordion-body">
+      <code>
+src/
+ ├── components/
+ ├── pages/
+ ├── services/
+ ├── App.js
+ └── index.js
+      </code>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  &copy; 2026 React Study Guide
+</footer>
+
+<script>
+  const headers = document.querySelectorAll('.accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      body.style.display =
+        body.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

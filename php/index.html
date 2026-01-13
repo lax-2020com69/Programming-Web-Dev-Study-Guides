@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PHP Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+body { background:#f5f5f5; color:#333; }
+a { text-decoration:none; color:inherit; }
+h1,h2,h3 { margin-bottom:10px; }
+
+/* ===== HEADER ===== */
+header {
+  background:#8892be; /* PHP purple */
+  color:white;
+  text-align:center;
+  padding:20px 40px;
+}
+header h1 { font-size:2em; }
+
+/* ===== NAVBAR ===== */
+nav {
+  background:#6e7aa2;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  padding:8px 16px;
+  border-radius:5px;
+  transition:0.2s;
+  font-weight:bold;
+}
+nav a:hover { background:#a1a6d0; color:#333; }
+
+/* ===== MAIN CONTENT ===== */
+main { max-width:900px; margin:30px auto; padding:0 20px; }
+section { margin-bottom:40px; }
+section h2 {
+  color:#6e7aa2;
+  border-bottom:2px solid #6e7aa2;
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+
+/* ===== ACCORDION ===== */
+.accordion {
+  border:1px solid #ccc;
+  border-radius:5px;
+  overflow:hidden;
+  margin-bottom:10px;
+  background:white;
+  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+.accordion-header {
+  padding:15px 20px;
+  cursor:pointer;
+  background:#eee;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.accordion-header:hover { background:#ddd; }
+.accordion-body {
+  padding:15px 20px;
+  display:none;
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+
+/* ===== FOOTER ===== */
+footer {
+  background:#6e7aa2;
+  color:white;
+  text-align:center;
+  padding:15px 20px;
+  margin-top:50px;
+}
+
+/* ===== CODE STYLING ===== */
+code {
+  display:block;
+  background:#272822;
+  color:#f8f8f2;
+  padding:10px;
+  border-radius:5px;
+  margin:10px 0;
+  white-space: pre-wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  nav { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PHP Study Guide</h1>
+  <p>Learn PHP from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+  <!-- ===== BASIC ===== -->
+  <section id="basic">
+    <h2>Basic PHP</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. PHP Syntax & Variables</div>
+      <div class="accordion-body">
+        <code>
+&lt;?php
+// Variable
+$name = "Alice";
+$age = 25;
+
+// Output
+echo "Hello $name, you are $age years old.";
+?&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Data Types</div>
+      <div class="accordion-body">
+        <code>
+$string = "Hello";  // string
+$number = 10;       // integer
+$float = 3.14;      // float
+$bool = true;       // boolean
+$array = [1,2,3];   // array
+$nullVar = null;    // null
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Conditional Statements</div>
+      <div class="accordion-body">
+        <code>
+if($age &gt; 18){
+    echo "Adult";
+}elseif($age == 18){
+    echo "Just became adult";
+}else{
+    echo "Minor";
+}
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Loops</div>
+      <div class="accordion-body">
+        <code>
+// For loop
+for($i=0; $i&lt;5; $i++){
+    echo $i;
+}
+
+// While loop
+$count = 0;
+while($count &lt;5){
+    echo $count;
+    $count++;
+}
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERMEDIATE ===== -->
+  <section id="intermediate">
+    <h2>Intermediate PHP</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Functions</div>
+      <div class="accordion-body">
+        <code>
+function add($a, $b){
+    return $a + $b;
+}
+echo add(5,3);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Arrays</div>
+      <div class="accordion-body">
+        <code>
+// Indexed array
+$nums = [1,2,3,4];
+$nums[] = 5;
+
+// Associative array
+$person = ["name"=>"Alice","age"=>25];
+echo $person["name"];
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Superglobals</div>
+      <div class="accordion-body">
+        <code>
+// $_GET and $_POST
+echo $_GET['name'];
+echo $_POST['email'];
+
+// $_SERVER
+echo $_SERVER['HTTP_USER_AGENT'];
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. String & Math Functions</div>
+      <div class="accordion-body">
+        <code>
+$str = "Hello World";
+echo strlen($str);   // string length
+echo strtoupper($str); // uppercase
+
+echo max(5,10);  // 10
+echo sqrt(16);   // 4
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANCED ===== -->
+  <section id="advanced">
+    <h2>Advanced PHP</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Object-Oriented PHP</div>
+      <div class="accordion-body">
+        <code>
+class Person {
+    public $name;
+    public $age;
+
+    function __construct($name,$age){
+        $this-&gt;name = $name;
+        $this-&gt;age = $age;
+    }
+
+    function greet(){
+        echo "Hello ".$this-&gt;name;
+    }
+}
+
+$p = new Person("Alice",25);
+$p-&gt;greet();
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. File Handling</div>
+      <div class="accordion-body">
+        <code>
+$file = fopen("test.txt","w");
+fwrite($file,"Hello World");
+fclose($file);
+
+$content = file_get_contents("test.txt");
+echo $content;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Sessions & Cookies</div>
+      <div class="accordion-body">
+        <code>
+session_start();
+$_SESSION['user'] = "Alice";
+
+setcookie("username","Alice",time()+3600);
+echo $_COOKIE['username'];
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Error Handling & Exceptions</div>
+      <div class="accordion-body">
+        <code>
+try {
+    $result = 10/0;
+} catch(Exception $e){
+    echo "Error: ".$e-&gt;getMessage();
+}
+        </code>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 PHP Study Guide
+</footer>
+
+<script>
+// Accordion toggle
+const headers = document.querySelectorAll('.accordion-header');
+headers.forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
+
+</body>
+</html>

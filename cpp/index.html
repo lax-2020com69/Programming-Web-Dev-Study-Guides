@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>C++ Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+body { background:#f0f2f5; color:#333; }
+a { text-decoration:none; color:inherit; }
+h1,h2,h3 { margin-bottom:10px; }
+
+/* ===== HEADER ===== */
+header {
+  background: #00599C; /* C++ blue */
+  color:white;
+  text-align:center;
+  padding:20px 40px;
+}
+header h1 { font-size:2em; }
+
+/* ===== NAVBAR ===== */
+nav {
+  background:#1F3A6B;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  padding:8px 16px;
+  border-radius:5px;
+  transition:0.2s;
+}
+nav a:hover { background:#007ACC; }
+
+/* ===== MAIN CONTENT ===== */
+main { max-width:900px; margin:30px auto; padding:0 20px; }
+section { margin-bottom:40px; }
+section h2 {
+  color:#00599C;
+  border-bottom:2px solid #00599C;
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+
+/* ===== ACCORDION ===== */
+.accordion {
+  border:1px solid #ccc;
+  border-radius:5px;
+  overflow:hidden;
+  margin-bottom:10px;
+  background:white;
+  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+.accordion-header {
+  padding:15px 20px;
+  cursor:pointer;
+  background:#eee;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.accordion-header:hover { background:#ddd; }
+.accordion-body {
+  padding:15px 20px;
+  display:none;
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+
+/* ===== FOOTER ===== */
+footer {
+  background:#1F3A6B;
+  color:white;
+  text-align:center;
+  padding:15px 20px;
+  margin-top:50px;
+}
+
+/* ===== CODE STYLING ===== */
+code {
+  display:block;
+  background:#2d2d2d;
+  color:#f8f8f2;
+  padding:10px;
+  border-radius:5px;
+  margin:10px 0;
+  white-space: pre-wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  nav { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>C++ Study Guide</h1>
+  <p>Learn C++ from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+  <!-- ===== BASIC ===== -->
+  <section id="basic">
+    <h2>Basic C++</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Variables & Data Types</div>
+      <div class="accordion-body">
+        <p>C++ supports int, float, double, char, string, bool types.</p>
+        <code>
+int age = 20;
+float pi = 3.14;
+char letter = 'A';
+std::string name = "C++";
+bool isActive = true;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Operators</div>
+      <div class="accordion-body">
+        <code>
+// Arithmetic
+int sum = 5 + 3;
+int mod = 10 % 3;
+
+// Comparison
+bool result = (5 > 3); // true
+
+// Logical
+bool logic = (true && false); // false
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Conditional Statements</div>
+      <div class="accordion-body">
+        <code>
+int x = 10;
+if(x > 5){
+    std::cout << "Greater than 5";
+}else if(x == 5){
+    std::cout << "Equal to 5";
+}else{
+    std::cout << "Less than 5";
+}
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Loops</div>
+      <div class="accordion-body">
+        <code>
+// For loop
+for(int i=0; i<5; i++){
+    std::cout << i << std::endl;
+}
+
+// While loop
+int count = 0;
+while(count < 5){
+    std::cout << count << std::endl;
+    count++;
+}
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERMEDIATE ===== -->
+  <section id="intermediate">
+    <h2>Intermediate C++</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Functions</div>
+      <div class="accordion-body">
+        <code>
+int add(int a, int b){
+    return a + b;
+}
+
+std::cout << add(5, 3);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Arrays & Vectors</div>
+      <div class="accordion-body">
+        <code>
+// Array
+int nums[5] = {1,2,3,4,5};
+
+// Vector
+#include &lt;vector&gt;
+std::vector&lt;int&gt; v = {1,2,3};
+v.push_back(4);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. File Handling</div>
+      <div class="accordion-body">
+        <code>
+#include &lt;fstream&gt;
+
+std::ofstream out("file.txt");
+out &lt;&lt; "Hello C++";
+out.close();
+
+std::ifstream in("file.txt");
+std::string text;
+in &gt;&gt; text;
+std::cout &lt;&lt; text;
+in.close();
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Exception Handling</div>
+      <div class="accordion-body">
+        <code>
+try{
+    int x = 10/0;
+}catch(...){
+    std::cout &lt;&lt; "Error!";
+}
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANCED ===== -->
+  <section id="advanced">
+    <h2>Advanced C++</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Classes & Objects</div>
+      <div class="accordion-body">
+        <code>
+class Person{
+public:
+    std::string name;
+    Person(std::string n){ name = n; }
+    void greet(){ std::cout &lt;&lt; "Hello " &lt;&lt; name; }
+};
+
+Person p("Alice");
+p.greet();
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Pointers & References</div>
+      <div class="accordion-body">
+        <code>
+int x = 10;
+int* ptr = &x;
+int& ref = x;
+
+std::cout &lt;&lt; *ptr; // 10
+std::cout &lt;&lt; ref;  // 10
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Templates</div>
+      <div class="accordion-body">
+        <code>
+template &lt;typename T&gt;
+T add(T a, T b){
+    return a + b;
+}
+
+std::cout &lt;&lt; add&lt;int&gt;(5,3);
+std::cout &lt;&lt; add&lt;double&gt;(5.5,3.3);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. STL</div>
+      <div class="accordion-body">
+        <code>
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+
+std::vector&lt;int&gt; v = {5,2,9};
+std::sort(v.begin(), v.end());
+for(auto i:v) std::cout &lt;&lt; i &lt;&lt; " ";
+        </code>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 C++ Study Guide
+</footer>
+
+<script>
+const headers = document.querySelectorAll('.accordion-header');
+headers.forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Python Study Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ===== GLOBAL ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 10px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #306998; /* Python Blue */
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2em;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: #2c3e50;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      background: #1abc9c;
+      color: #fff;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      color: #306998;
+      border-bottom: 2px solid #306998;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    /* ===== ACCORDION ===== */
+    .accordion {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      background: #eee;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header:hover {
+      background: #ddd;
+    }
+
+    .accordion-body {
+      padding: 15px 20px;
+      display: none;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px 20px;
+      margin-top: 50px;
+    }
+
+    /* ===== CODE STYLING ===== */
+    code {
+      display: block;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 600px){
+      nav {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Python Study Guide</h1>
+  <p>Learn Python from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+  <!-- ===== BASIC ===== -->
+  <section id="basic">
+    <h2>Python Basics</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Variables & Data Types</div>
+      <div class="accordion-body">
+        <p>Python supports numbers, strings, booleans, lists, tuples, sets, and dictionaries.</p>
+        <code>
+# Numbers
+x = 5
+y = 3.14
+
+# String
+name = "Python"
+
+# Boolean
+is_active = True
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Operators</div>
+      <div class="accordion-body">
+        <p>Arithmetic, comparison, logical, and assignment operators.</p>
+        <code>
+# Arithmetic
+a = 5 + 3
+b = 10 % 3
+
+# Comparison
+print(5 > 3)  # True
+
+# Logical
+print(True and False)  # False
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Conditional Statements</div>
+      <div class="accordion-body">
+        <code>
+x = 10
+if x > 5:
+    print("Greater than 5")
+elif x == 5:
+    print("Equal to 5")
+else:
+    print("Less than 5")
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Loops</div>
+      <div class="accordion-body">
+        <code>
+# For loop
+for i in range(5):
+    print(i)
+
+# While loop
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERMEDIATE ===== -->
+  <section id="intermediate">
+    <h2>Intermediate Python</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Functions</div>
+      <div class="accordion-body">
+        <code>
+def greet(name):
+    return f"Hello, {name}"
+
+print(greet("Python"))
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Lists & Dictionaries</div>
+      <div class="accordion-body">
+        <code>
+# List
+fruits = ["apple", "banana", "cherry"]
+fruits.append("orange")
+
+# Dictionary
+student = {"name":"Alice", "age":20}
+print(student["name"])
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. File Handling</div>
+      <div class="accordion-body">
+        <code>
+with open("file.txt", "w") as f:
+    f.write("Hello Python")
+
+with open("file.txt", "r") as f:
+    print(f.read())
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Exception Handling</div>
+      <div class="accordion-body">
+        <code>
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANCED ===== -->
+  <section id="advanced">
+    <h2>Advanced Python</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Classes & Objects</div>
+      <div class="accordion-body">
+        <code>
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        print(f"Hello, {self.name}")
+
+p = Person("Alice")
+p.greet()
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Decorators</div>
+      <div class="accordion-body">
+        <code>
+def decorator(func):
+    def wrapper():
+        print("Before function")
+        func()
+        print("After function")
+    return wrapper
+
+@decorator
+def say_hello():
+    print("Hello")
+
+say_hello()
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Generators</div>
+      <div class="accordion-body">
+        <code>
+def generator():
+    for i in range(5):
+        yield i
+
+for val in generator():
+    print(val)
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Modules & Packages</div>
+      <div class="accordion-body">
+        <code>
+# Import math module
+import math
+print(math.sqrt(16))
+
+# Import custom module
+# from mymodule import func
+        </code>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 Python Study Guide
+</footer>
+
+<script>
+  // Accordion functionality
+  const headers = document.querySelectorAll('.accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      body.style.display = body.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

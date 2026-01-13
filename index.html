@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming & Web Dev Study Guides</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+body { background:#f5f7fa; color:#333; }
+a { text-decoration:none; color:inherit; } /* remove underline */
+
+/* ===== HEADER ===== */
+header {
+  background:#1f2937;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+header h1 { font-size:2em; margin-bottom:5px; }
+header p { font-size:1em; color:#d1d5db; }
+
+/* ===== NAVBAR ===== */
+nav {
+  display:flex;
+  justify-content:center;
+  background:#374151;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  padding:10px 20px;
+  margin:0 5px;
+  border-radius:5px;
+  font-weight:bold;
+  transition:0.3s;
+}
+nav a:hover { background:#f0db4f; color:#1f2937; }
+
+/* ===== MAIN CONTENT ===== */
+main {
+  max-width:1000px;
+  margin:40px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap:20px;
+}
+
+/* ===== CARD STYLE ===== */
+.card {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+.card h2 { color:#1f2937; margin-bottom:10px; }
+.card p { margin-bottom:15px; font-size:0.95em; color:#555; }
+.card a {
+  display:inline-block;
+  background:#1f2937;
+  color:white;
+  padding:8px 15px;
+  border-radius:5px;
+  font-weight:bold;
+  transition:0.2s;
+}
+.card a:hover { background:#374151; }
+
+/* ===== FOOTER ===== */
+footer {
+  background:#1f2937;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:50px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  nav { flex-direction:column; }
+  main { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Programming & Web Dev Study Guides</h1>
+  <p>Learn Python, C++, HTML, CSS, JavaScript, PHP, MySQL and Java from basic to advanced</p>
+</header>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a href="python/index.html">Python</a>
+  <a href="cpp/index.html">C++</a>
+  <a href="html/index.html">HTML</a>
+  <a href="css/index.html">CSS</a>
+  <a href="js/index.html">JavaScript</a>
+  <a href="php/index.html">PHP</a>
+  <a href="mysql/index.html">MySQL</a>
+  <a href="java/index.html">Java</a>
+  <a href="git&github/index.html">Git & GitHub</a>
+  <a href="react/index.html">React</a>
+  <a href="restapis/index.html">Rest APIs</a>
+  <a href="vscode/index.html">VS Code</a>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+  <div class="card">
+    <h2>Python</h2>
+    <p>Comprehensive Python course with examples, basic to advanced topics.</p>
+    <a href="python/index.html">Go to Python Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>C++</h2>
+    <p>Learn C++ programming step by step with exercises and code samples.</p>
+    <a href="cpp/index.html">Go to C++ Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>HTML</h2>
+    <p>HTML Study Guide covering structure, forms, tables, and semantic tags.</p>
+    <a href="html/index.html">Go to HTML Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>CSS</h2>
+    <p>CSS Study Guide covering styling, flexbox, grid, animations, and responsive design.</p>
+    <a href="css/index.html">Go to CSS Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>JavaScript</h2>
+    <p>JavaScript Study Guide covering basics, DOM, events, ES6, async, and advanced topics.</p>
+    <a href="js/index.html">Go to JS Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>PHP</h2>
+    <p>PHP Study Guide from basic syntax to OOP, sessions, and file handling.</p>
+    <a href="php/index.html">Go to PHP Guide</a>
+  </div>
+
+  <div class="card">
+    <h2>MySQL</h2>
+    <p>MySQL Study Guide covering databases, queries, joins, transactions, and advanced topics.</p>
+    <a href="mysql/index.html">Go to MySQL Guide</a>
+  </div>
+  
+  <div class="card">
+	<h2>Java</h2>
+	<p>Java Study Guide covering basics, OOP concepts, collections, exceptions, multithreading, and REST APIs.</p>
+	<a href="java/index.html">Go to Java Guide</a>
+  </div>
+  
+ <div class="card">
+   <h2>Git & GitHub</h2>
+   <p>Git & GitHub guide covering version control, branches, pull requests, and collaboration.</p>
+   <a href="git&github/index.html">Go to Git & GitHub Guide</a>
+ </div>
+
+  
+  <div class="card">
+	<h2>React</h2>
+	<p>React study guide covering JSX, components, hooks, state, and API integration.</p>
+	<a href="react/index.html">Go to React Guide</a>
+  </div>
+  
+  <div class="card">
+   <h2>REST API</h2>
+   <p>REST API study guide covering HTTP methods, endpoints, requests, and examples.</p>
+   <a href="restapis/index.html">Go to REST API Guide</a>
+  </div>
+  
+  <div class="card">
+	<h2>VS Code</h2>
+	<p>VS Code guide covering editor features, shortcuts, extensions, and productivity tips.</p>
+	<a href="vscode/index.html">Go to VS Code Guide</a>
+  </div>
+  
+
+</main>
+
+<footer>
+  &copy; 2026 Study Guides | All rights reserved
+</footer>
+
+</body>
+</html>

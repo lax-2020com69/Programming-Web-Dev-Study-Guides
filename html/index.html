@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+body { background:#f5f7fa; color:#333; }
+a { text-decoration:none; color:inherit; }
+h1,h2,h3 { margin-bottom:10px; }
+
+/* ===== HEADER ===== */
+header {
+  background: #E34F26; /* HTML Orange */
+  color:white;
+  text-align:center;
+  padding:20px 40px;
+}
+header h1 { font-size:2em; }
+
+/* ===== NAVBAR ===== */
+nav {
+  background:#C03D1D;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  padding:8px 16px;
+  border-radius:5px;
+  transition:0.2s;
+}
+nav a:hover { background:#F06529; }
+
+/* ===== MAIN CONTENT ===== */
+main { max-width:900px; margin:30px auto; padding:0 20px; }
+section { margin-bottom:40px; }
+section h2 {
+  color:#E34F26;
+  border-bottom:2px solid #E34F26;
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+
+/* ===== ACCORDION ===== */
+.accordion {
+  border:1px solid #ccc;
+  border-radius:5px;
+  overflow:hidden;
+  margin-bottom:10px;
+  background:white;
+  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+.accordion-header {
+  padding:15px 20px;
+  cursor:pointer;
+  background:#eee;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.accordion-header:hover { background:#ddd; }
+.accordion-body {
+  padding:15px 20px;
+  display:none;
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+
+/* ===== FOOTER ===== */
+footer {
+  background:#C03D1D;
+  color:white;
+  text-align:center;
+  padding:15px 20px;
+  margin-top:50px;
+}
+
+/* ===== CODE STYLING ===== */
+code {
+  display:block;
+  background:#272822;
+  color:#f8f8f2;
+  padding:10px;
+  border-radius:5px;
+  margin:10px 0;
+  white-space: pre-wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  nav { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HTML Study Guide</h1>
+  <p>Learn HTML from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+  <!-- ===== BASIC ===== -->
+  <section id="basic">
+    <h2>Basic HTML</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. HTML Structure</div>
+      <div class="accordion-body">
+        <p>All HTML pages have a standard structure:</p>
+        <code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Headings & Paragraphs</div>
+      <div class="accordion-body">
+        <code>
+&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Links & Images</div>
+      <div class="accordion-body">
+        <code>
+&lt;a href="https://example.com"&gt;Visit Example&lt;/a&gt;
+&lt;img src="image.jpg" alt="Description"&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Lists</div>
+      <div class="accordion-body">
+        <code>
+&lt;ul&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;First&lt;/li&gt;
+  &lt;li&gt;Second&lt;/li&gt;
+&lt;/ol&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERMEDIATE ===== -->
+  <section id="intermediate">
+    <h2>Intermediate HTML</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Forms</div>
+      <div class="accordion-body">
+        <code>
+&lt;form action="/submit" method="post"&gt;
+  &lt;label&gt;Name:&lt;/label&gt;
+  &lt;input type="text" name="name"&gt;
+  &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Tables</div>
+      <div class="accordion-body">
+        <code>
+&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Semantic Tags</div>
+      <div class="accordion-body">
+        <p>Tags that give meaning to content:</p>
+        <code>
+&lt;header&gt;&lt;/header&gt;
+&lt;nav&gt;&lt;/nav&gt;
+&lt;section&gt;&lt;/section&gt;
+&lt;article&gt;&lt;/article&gt;
+&lt;footer&gt;&lt;/footer&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Multimedia</div>
+      <div class="accordion-body">
+        <code>
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video width="320" height="240" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANCED ===== -->
+  <section id="advanced">
+    <h2>Advanced HTML</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Forms Advanced</div>
+      <div class="accordion-body">
+        <code>
+&lt;input type="email" name="email" required&gt;
+&lt;input type="number" min="1" max="10"&gt;
+&lt;textarea name="message"&gt;&lt;/textarea&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Meta Tags & SEO</div>
+      <div class="accordion-body">
+        <code>
+&lt;meta name="description" content="Learn HTML"&gt;
+&lt;meta name="keywords" content="HTML, tutorial"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. HTML5 APIs</div>
+      <div class="accordion-body">
+        <p>Example: Geolocation API</p>
+        <code>
+&lt;button onclick="getLocation()"&gt;Get Location&lt;/button&gt;
+&lt;script&gt;
+function getLocation(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos =&gt; {
+      alert("Lat: "+pos.coords.latitude + ", Lon: "+pos.coords.longitude);
+    });
+  }
+}
+&lt;/script&gt;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Accessibility</div>
+      <div class="accordion-body">
+        <p>Use proper ARIA roles and alt attributes for accessibility:</p>
+        <code>
+&lt;img src="image.jpg" alt="Description"&gt;
+&lt;nav role="navigation"&gt;...&lt;/nav&gt;
+        </code>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 HTML Study Guide
+</footer>
+
+<script>
+const headers = document.querySelectorAll('.accordion-header');
+headers.forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
+
+</body>
+</html>

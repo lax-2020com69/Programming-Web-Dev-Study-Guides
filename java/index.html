@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Study Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #f89820; /* Java Orange */
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    nav {
+      background: #2c3e50;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      transition: 0.2s;
+	  text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #e67e22;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      color: #f89820;
+      border-bottom: 2px solid #f89820;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .accordion {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      background: #eee;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .accordion-header:hover {
+      background: #ddd;
+    }
+
+    .accordion-body {
+      padding: 15px 20px;
+      display: none;
+    }
+
+    code {
+      display: block;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Java Study Guide</h1>
+  <p>Learn Java from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+
+<!-- BASIC -->
+<section id="basic">
+  <h2>Java Basics</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Variables & Data Types</div>
+    <div class="accordion-body">
+      <code>
+int x = 10;
+double y = 3.14;
+char grade = 'A';
+boolean isActive = true;
+String name = "Java";
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Operators</div>
+    <div class="accordion-body">
+      <code>
+int a = 5 + 3;
+int b = 10 % 3;
+
+System.out.println(5 > 3); // true
+System.out.println(true && false); // false
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. Conditional Statements</div>
+    <div class="accordion-body">
+      <code>
+int x = 10;
+
+if (x > 5) {
+    System.out.println("Greater than 5");
+} else if (x == 5) {
+    System.out.println("Equal to 5");
+} else {
+    System.out.println("Less than 5");
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Loops</div>
+    <div class="accordion-body">
+      <code>
+// For loop
+for (int i = 0; i < 5; i++) {
+    System.out.println(i);
+}
+
+// While loop
+int count = 0;
+while (count < 5) {
+    System.out.println(count);
+    count++;
+}
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- INTERMEDIATE -->
+<section id="intermediate">
+  <h2>Intermediate Java</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Methods</div>
+    <div class="accordion-body">
+      <code>
+static String greet(String name) {
+    return "Hello, " + name;
+}
+
+public static void main(String[] args) {
+    System.out.println(greet("Java"));
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Arrays & ArrayList</div>
+    <div class="accordion-body">
+      <code>
+int[] numbers = {1, 2, 3};
+
+ArrayList<String> fruits = new ArrayList<>();
+fruits.add("Apple");
+fruits.add("Banana");
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. File Handling</div>
+    <div class="accordion-body">
+      <code>
+import java.io.*;
+
+FileWriter writer = new FileWriter("file.txt");
+writer.write("Hello Java");
+writer.close();
+
+BufferedReader reader = new BufferedReader(new FileReader("file.txt"));
+System.out.println(reader.readLine());
+reader.close();
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Exception Handling</div>
+    <div class="accordion-body">
+      <code>
+try {
+    int x = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANCED -->
+<section id="advanced">
+  <h2>Advanced Java</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Classes & Objects</div>
+    <div class="accordion-body">
+      <code>
+class Person {
+    String name;
+
+    Person(String name) {
+        this.name = name;
+    }
+
+    void greet() {
+        System.out.println("Hello, " + name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person("Alice");
+        p.greet();
+    }
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Inheritance</div>
+    <div class="accordion-body">
+      <code>
+class Animal {
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Bark");
+    }
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. Interfaces</div>
+    <div class="accordion-body">
+      <code>
+interface Vehicle {
+    void start();
+}
+
+class Car implements Vehicle {
+    public void start() {
+        System.out.println("Car started");
+    }
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Packages</div>
+    <div class="accordion-body">
+      <code>
+package mypackage;
+
+import java.util.Scanner;
+
+Scanner sc = new Scanner(System.in);
+      </code>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  &copy; 2026 Java Study Guide
+</footer>
+
+<script>
+  const headers = document.querySelectorAll('.accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      body.style.display = body.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MySQL Study Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI', sans-serif; }
+body { background:#f5f5f5; color:#333; }
+a { text-decoration:none; color:inherit; }
+h1,h2,h3 { margin-bottom:10px; }
+
+/* ===== HEADER ===== */
+header {
+  background:#00758f; /* MySQL blue */
+  color:white;
+  text-align:center;
+  padding:20px 40px;
+}
+header h1 { font-size:2em; }
+
+/* ===== NAVBAR ===== */
+nav {
+  background:#005f6b;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+nav a {
+  color:white;
+  padding:8px 16px;
+  border-radius:5px;
+  transition:0.2s;
+  font-weight:bold;
+}
+nav a:hover { background:#00bfff; color:#333; }
+
+/* ===== MAIN CONTENT ===== */
+main { max-width:900px; margin:30px auto; padding:0 20px; }
+section { margin-bottom:40px; }
+section h2 {
+  color:#00758f;
+  border-bottom:2px solid #00758f;
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+
+/* ===== ACCORDION ===== */
+.accordion {
+  border:1px solid #ccc;
+  border-radius:5px;
+  overflow:hidden;
+  margin-bottom:10px;
+  background:white;
+  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+.accordion-header {
+  padding:15px 20px;
+  cursor:pointer;
+  background:#eee;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.accordion-header:hover { background:#ddd; }
+.accordion-body {
+  padding:15px 20px;
+  display:none;
+  animation: fadeIn 0.3s ease-in;
+}
+@keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+
+/* ===== FOOTER ===== */
+footer {
+  background:#00758f;
+  color:white;
+  text-align:center;
+  padding:15px 20px;
+  margin-top:50px;
+}
+
+/* ===== CODE STYLING ===== */
+code {
+  display:block;
+  background:#272822;
+  color:#f8f8f2;
+  padding:10px;
+  border-radius:5px;
+  margin:10px 0;
+  white-space: pre-wrap;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  nav { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MySQL Study Guide</h1>
+  <p>Learn MySQL from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+  <!-- ===== BASIC ===== -->
+  <section id="basic">
+    <h2>Basic MySQL</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Databases & Tables</div>
+      <div class="accordion-body">
+        <code>
+-- Create a database
+CREATE DATABASE school;
+
+-- Create a table
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT
+);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Basic Queries</div>
+      <div class="accordion-body">
+        <code>
+-- Insert data
+INSERT INTO students (name, age) VALUES ('Alice', 20);
+
+-- Select data
+SELECT * FROM students;
+
+-- Update data
+UPDATE students SET age = 21 WHERE name='Alice';
+
+-- Delete data
+DELETE FROM students WHERE name='Alice';
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Data Types</div>
+      <div class="accordion-body">
+        <code>
+-- Common MySQL data types
+INT, VARCHAR(50), TEXT, DATE, DATETIME, FLOAT, BOOLEAN
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. WHERE & Operators</div>
+      <div class="accordion-body">
+        <code>
+SELECT * FROM students WHERE age &gt; 18;
+SELECT * FROM students WHERE name='Alice' AND age=20;
+SELECT * FROM students WHERE age BETWEEN 18 AND 25;
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERMEDIATE ===== -->
+  <section id="intermediate">
+    <h2>Intermediate MySQL</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. JOINs</div>
+      <div class="accordion-body">
+        <code>
+-- Inner Join
+SELECT students.name, courses.name 
+FROM students
+INNER JOIN enrollments ON students.id=enrollments.student_id
+INNER JOIN courses ON enrollments.course_id=courses.id;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. GROUP BY & Aggregates</div>
+      <div class="accordion-body">
+        <code>
+SELECT age, COUNT(*) AS total
+FROM students
+GROUP BY age;
+
+SELECT AVG(age) FROM students;
+SELECT MAX(age), MIN(age) FROM students;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. ORDER BY & LIMIT</div>
+      <div class="accordion-body">
+        <code>
+SELECT * FROM students ORDER BY age DESC;
+SELECT * FROM students LIMIT 5;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. LIKE & Wildcards</div>
+      <div class="accordion-body">
+        <code>
+SELECT * FROM students WHERE name LIKE 'A%';
+SELECT * FROM students WHERE name LIKE '%ice';
+        </code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADVANCED ===== -->
+  <section id="advanced">
+    <h2>Advanced MySQL</h2>
+
+    <div class="accordion">
+      <div class="accordion-header">1. Indexes & Keys</div>
+      <div class="accordion-body">
+        <code>
+-- Primary key already auto created
+-- Create index
+CREATE INDEX idx_name ON students(name);
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">2. Views</div>
+      <div class="accordion-body">
+        <code>
+CREATE VIEW student_info AS
+SELECT name, age FROM students WHERE age &gt; 18;
+
+SELECT * FROM student_info;
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">3. Stored Procedures</div>
+      <div class="accordion-body">
+        <code>
+DELIMITER //
+CREATE PROCEDURE GetStudents()
+BEGIN
+  SELECT * FROM students;
+END //
+DELIMITER ;
+
+CALL GetStudents();
+        </code>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header">4. Transactions & Constraints</div>
+      <div class="accordion-body">
+        <code>
+START TRANSACTION;
+UPDATE students SET age=22 WHERE name='Alice';
+COMMIT;
+
+-- Constraints
+ALTER TABLE students ADD CONSTRAINT chk_age CHECK (age&gt;0);
+        </code>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 MySQL Study Guide
+</footer>
+
+<script>
+// Accordion toggle
+const headers = document.querySelectorAll('.accordion-header');
+headers.forEach(header => {
+  header.addEventListener('click', () => {
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'block' ? 'none' : 'block';
+  });
+});
+</script>
+
+</body>
+</html>
