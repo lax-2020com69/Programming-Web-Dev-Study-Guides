@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>REST API Study Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background: #f15025; /* REST API orange */
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    nav {
+      background: #2c3e50;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background: #f15025;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      color: #f15025;
+      border-bottom: 2px solid #f15025;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .accordion {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .accordion-header {
+      padding: 15px;
+      cursor: pointer;
+      background: #eee;
+      font-weight: bold;
+    }
+
+    .accordion-header:hover {
+      background: #ddd;
+    }
+
+    .accordion-body {
+      padding: 15px;
+      display: none;
+    }
+
+    code {
+      display: block;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>REST API Study Guide</h1>
+  <p>Learn REST APIs, HTTP methods, endpoints, requests, and responses</p>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#http">HTTP Methods</a>
+  <a href="#endpoints">Endpoints</a>
+  <a href="#examples">Examples</a>
+</nav>
+
+<main>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2>Introduction</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">What is REST API?</div>
+    <div class="accordion-body">
+      <p>
+        REST (Representational State Transfer) API is an architectural style
+        for building web services that allow communication between client and server.
+      </p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Why REST API?</div>
+    <div class="accordion-body">
+      <ul>
+        <li>Stateless communication</li>
+        <li>Standardized HTTP methods</li>
+        <li>Scalable and maintainable</li>
+        <li>Language and platform independent</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HTTP METHODS -->
+<section id="http">
+  <h2>HTTP Methods</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">GET</div>
+    <div class="accordion-body">
+      <p>Retrieve data from the server.</p>
+      <code>GET /users → List all users</code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">POST</div>
+    <div class="accordion-body">
+      <p>Create new data on the server.</p>
+      <code>POST /users → Create a new user</code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">PUT</div>
+    <div class="accordion-body">
+      <p>Update existing data completely.</p>
+      <code>PUT /users/1 → Update user with ID 1</code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">PATCH</div>
+    <div class="accordion-body">
+      <p>Update part of the existing data.</p>
+      <code>PATCH /users/1 → Update email of user with ID 1</code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">DELETE</div>
+    <div class="accordion-body">
+      <p>Delete data from the server.</p>
+      <code>DELETE /users/1 → Delete user with ID 1</code>
+    </div>
+  </div>
+</section>
+
+<!-- ENDPOINTS -->
+<section id="endpoints">
+  <h2>REST API Endpoints</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">User Endpoint</div>
+    <div class="accordion-body">
+      <ul>
+        <li>GET /users → Get all users</li>
+        <li>GET /users/{id} → Get user by ID</li>
+        <li>POST /users → Create user</li>
+        <li>PUT /users/{id} → Update user</li>
+        <li>DELETE /users/{id} → Delete user</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Product Endpoint</div>
+    <div class="accordion-body">
+      <ul>
+        <li>GET /products → Get all products</li>
+        <li>POST /products → Add a product</li>
+        <li>PUT /products/{id} → Update product</li>
+        <li>DELETE /products/{id} → Remove product</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="examples">
+  <h2>REST API Examples</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">Fetch Example (JavaScript)</div>
+    <div class="accordion-body">
+      <code>
+fetch("https://api.example.com/users")
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Axios Example</div>
+    <div class="accordion-body">
+      <code>
+axios.get("https://api.example.com/users")
+  .then(res => console.log(res.data))
+  .catch(err => console.error(err));
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">cURL Example</div>
+    <div class="accordion-body">
+      <code>
+curl -X GET https://api.example.com/users
+      </code>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  &copy; 2026 REST API Study Guide
+</footer>
+
+<script>
+  const headers = document.querySelectorAll('.accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      body.style.display =
+        body.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

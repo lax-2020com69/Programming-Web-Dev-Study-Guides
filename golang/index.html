@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Go (Golang) Study Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #00ADD8; /* Go Blue */
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+    }
+
+    nav {
+      background: #2c3e50;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #00ADD8;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      color: #00ADD8;
+      border-bottom: 2px solid #00ADD8;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+    .accordion {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      background: white;
+    }
+
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      background: #eee;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .accordion-body {
+      padding: 15px 20px;
+      display: none;
+    }
+
+    code {
+      display: block;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Go (Golang) Study Guide</h1>
+  <p>Learn Go from Basic to Advanced</p>
+</header>
+
+<nav>
+  <a href="#basic">Basic</a>
+  <a href="#intermediate">Intermediate</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<main>
+
+<!-- BASIC -->
+<section id="basic">
+  <h2>Go Basics</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Variables & Data Types</div>
+    <div class="accordion-body">
+      <code>
+package main
+import "fmt"
+
+func main() {
+    var x int = 10
+    y := 3.14
+    name := "Go"
+    isActive := true
+
+    fmt.Println(x, y, name, isActive)
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Operators</div>
+    <div class="accordion-body">
+      <code>
+a := 5 + 3
+b := 10 % 3
+
+fmt.Println(5 > 3)   // true
+fmt.Println(true && false) // false
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. Conditional Statements</div>
+    <div class="accordion-body">
+      <code>
+x := 10
+
+if x > 5 {
+    fmt.Println("Greater than 5")
+} else if x == 5 {
+    fmt.Println("Equal to 5")
+} else {
+    fmt.Println("Less than 5")
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Loops</div>
+    <div class="accordion-body">
+      <code>
+// For loop
+for i := 0; i < 5; i++ {
+    fmt.Println(i)
+}
+
+// While-style loop
+count := 0
+for count < 5 {
+    fmt.Println(count)
+    count++
+}
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- INTERMEDIATE -->
+<section id="intermediate">
+  <h2>Intermediate Go</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Functions</div>
+    <div class="accordion-body">
+      <code>
+func greet(name string) string {
+    return "Hello, " + name
+}
+
+func main() {
+    fmt.Println(greet("Go"))
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Arrays & Slices</div>
+    <div class="accordion-body">
+      <code>
+numbers := []int{1, 2, 3}
+
+fruits := []string{}
+fruits = append(fruits, "Apple")
+fruits = append(fruits, "Banana")
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. File Handling</div>
+    <div class="accordion-body">
+      <code>
+import (
+    "os"
+)
+
+file, _ := os.Create("file.txt")
+file.WriteString("Hello Go")
+file.Close()
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Error Handling</div>
+    <div class="accordion-body">
+      <code>
+file, err := os.Open("file.txt")
+
+if err != nil {
+    fmt.Println("Error:", err)
+}
+      </code>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANCED -->
+<section id="advanced">
+  <h2>Advanced Go</h2>
+
+  <div class="accordion">
+    <div class="accordion-header">1. Structs</div>
+    <div class="accordion-body">
+      <code>
+type Person struct {
+    name string
+}
+
+func main() {
+    p := Person{name: "Alice"}
+    fmt.Println(p.name)
+}
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">2. Goroutines</div>
+    <div class="accordion-body">
+      <code>
+go func() {
+    fmt.Println("Running in goroutine")
+}()
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">3. Channels</div>
+    <div class="accordion-body">
+      <code>
+ch := make(chan string)
+
+go func() {
+    ch <- "Hello"
+}()
+
+msg := <-ch
+fmt.Println(msg)
+      </code>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">4. Packages</div>
+    <div class="accordion-body">
+      <code>
+import "fmt"
+
+func main() {
+    fmt.Println("Using package")
+}
+      </code>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  &copy; 2026 Go Study Guide
+</footer>
+
+<script>
+  const headers = document.querySelectorAll('.accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      body.style.display = body.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>
